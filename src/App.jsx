@@ -41,6 +41,12 @@ const routes = {
     description:
       'A refined gallery-style software engineer portfolio with case-study artifacts, contribution highlights, and crisp responsive sections.',
   },
+  '/6': {
+    theme: 'lumen',
+    title: 'Lumen Stack Portfolio',
+    description:
+      'A beautiful one-page Tailwind portfolio concept for a software engineer, featuring tech stack, services, contributions, and contact details.',
+  },
 }
 
 const stats = [
@@ -104,8 +110,8 @@ const timeline = [
 ]
 
 function App() {
-  const pathname = window.location.pathname.replace(/\/$/, '') || '/1'
-  const page = routes[pathname] ?? routes['/1']
+  const pathname = window.location.pathname.replace(/\/$/, '') || '/6'
+  const page = routes[pathname] ?? routes['/6']
   const designNumber = Object.keys(routes).findIndex((route) => route === pathname) + 1 || 1
 
   useEffect(() => {
@@ -126,6 +132,7 @@ function App() {
       {page.theme === 'terminal' && <TerminalDesign />}
       {page.theme === 'signal' && <SignalDesign />}
       {page.theme === 'gallery' && <GalleryDesign />}
+      {page.theme === 'lumen' && <LumenDesign />}
     </main>
   )
 }
@@ -166,13 +173,142 @@ function Nav({ active }) {
         <strong>{engineer.name}</strong>
       </a>
       <div>
-        {[1, 2, 3, 4, 5].map((item) => (
+        {[1, 2, 3, 4, 5, 6].map((item) => (
           <a key={item} className={active === item ? 'active' : ''} href={`/${item}`}>
             {item}
           </a>
         ))}
       </div>
     </nav>
+  )
+}
+
+function LumenDesign() {
+  const stackGroups = [
+    ['Frontend', ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Next.js', 'Accessibility']],
+    ['Backend', ['Laravel', 'PHP', 'Node.js', 'REST APIs', 'Queues', 'Package Design']],
+    ['Data', ['MySQL', 'PostgreSQL', 'Redis', 'Google Sheets API', 'Search', 'Caching']],
+    ['Delivery', ['GitHub Actions', 'Docker', 'Vercel', 'Testing', 'Perf Budgets', 'Observability']],
+  ]
+
+  const services = [
+    ['Product Engineering', 'I design and ship full-stack product features from schema and API contract to the last responsive detail.'],
+    ['Performance Optimization', 'I profile slow paths, tune payloads, protect interaction speed, and make user-facing surfaces feel instant.'],
+    ['Developer Experience', 'I build packages, internal tools, docs, tests, and workflows that make teams move with less friction.'],
+  ]
+
+  return (
+    <div className="min-h-screen bg-[#f8fbff] text-slate-950">
+      <section className="relative mx-auto grid min-h-[calc(100svh-76px)] w-[min(1180px,calc(100%-32px))] items-center gap-10 overflow-hidden py-14 lg:grid-cols-[1.08fr_0.92fr]">
+        <div className="absolute inset-x-0 top-12 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent" />
+        <div className="relative z-10">
+          <p className="mb-5 inline-flex rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-black uppercase text-slate-600 shadow-sm">
+            Software Engineer / Laravel + React
+          </p>
+          <h1 className="max-w-4xl text-6xl font-black leading-[0.9] text-slate-950 md:text-8xl">
+            I build clean systems with expressive interfaces.
+          </h1>
+          <p className="mt-7 max-w-2xl text-xl leading-8 text-slate-600">
+            I am {engineer.name}, a software engineer focused on Laravel, React, performance tooling, and developer experience. I make products feel fast, understandable, and ready for real users.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a className="rounded-full bg-slate-950 px-6 py-3 font-black text-white shadow-xl shadow-slate-300 transition hover:-translate-y-1" href="#lumen-work">
+              View my work
+            </a>
+            <a className="rounded-full border border-slate-200 bg-white px-6 py-3 font-black text-slate-950 shadow-sm transition hover:-translate-y-1" href={`mailto:${engineer.email}`}>
+              Contact me
+            </a>
+          </div>
+        </div>
+        <div className="relative min-h-[520px] rounded-[2rem] border border-slate-200 bg-white p-5 shadow-2xl shadow-slate-200">
+          <div className="grid h-full min-h-[480px] grid-cols-6 grid-rows-6 gap-3">
+            <div className="col-span-4 row-span-3 rounded-[1.5rem] bg-slate-950 p-6 text-white">
+              <span className="text-sm font-bold text-cyan-300">Current mode</span>
+              <h2 className="mt-4 text-4xl font-black leading-none">Shipping reliable web software.</h2>
+            </div>
+            <div className="col-span-2 row-span-2 rounded-[1.5rem] bg-cyan-200 p-5 text-slate-950">
+              <strong className="block text-4xl">8+</strong>
+              <span className="text-sm font-bold">Years building</span>
+            </div>
+            <div className="col-span-2 row-span-2 rounded-[1.5rem] bg-amber-200 p-5 text-slate-950">
+              <strong className="block text-4xl">40ms</strong>
+              <span className="text-sm font-bold">Budgets defended</span>
+            </div>
+            <div className="col-span-3 row-span-3 rounded-[1.5rem] bg-[#e9ddff] p-6">
+              <img className="mx-auto h-44 object-contain drop-shadow-2xl" src={heroImg} alt="" />
+              <p className="mt-5 text-sm font-bold text-slate-600">Layered product thinking: API, interface, metrics, release.</p>
+            </div>
+            <div className="col-span-3 row-span-3 rounded-[1.5rem] bg-emerald-200 p-6">
+              <span className="text-sm font-black uppercase">Open source</span>
+              <p className="mt-3 text-2xl font-black leading-tight">Laravel Google Sheet Package + Perflens contributor.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto w-[min(1180px,calc(100%-32px))] py-14" aria-labelledby="stack-title">
+        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p className="text-sm font-black uppercase text-cyan-700">Tech Stack</p>
+            <h2 id="stack-title" className="mt-2 text-4xl font-black text-slate-950 md:text-6xl">
+              Tools I reach for when quality matters.
+            </h2>
+          </div>
+          <p className="max-w-md text-slate-600">
+            A practical stack for building polished interfaces, stable services, integrations, and performance-aware delivery.
+          </p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {stackGroups.map(([group, items]) => (
+            <article key={group} className="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm">
+              <h3 className="text-xl font-black">{group}</h3>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {items.map((item) => (
+                  <span key={item} className="rounded-full bg-slate-100 px-3 py-2 text-sm font-bold text-slate-700">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="lumen-work" className="mx-auto grid w-[min(1180px,calc(100%-32px))] gap-4 py-14 lg:grid-cols-2">
+        {projects.slice(0, 2).map((project, index) => (
+          <article key={project.name} className={`rounded-[2rem] p-7 text-slate-950 shadow-xl ${index === 0 ? 'bg-amber-200 shadow-amber-100' : 'bg-cyan-200 shadow-cyan-100'}`}>
+            <span className="text-sm font-black uppercase">{project.type}</span>
+            <h2 className="mt-5 text-4xl font-black leading-none">{project.name}</h2>
+            <p className="mt-5 max-w-xl text-lg text-slate-700">{project.summary}</p>
+            <TagList tags={project.tags} />
+          </article>
+        ))}
+      </section>
+
+      <section className="mx-auto w-[min(1180px,calc(100%-32px))] py-14">
+        <div className="grid gap-4 lg:grid-cols-3">
+          {services.map(([title, body]) => (
+            <article key={title} className="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
+              <h2 className="text-2xl font-black">{title}</h2>
+              <p className="mt-4 text-slate-600">{body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto mb-12 grid w-[min(1180px,calc(100%-32px))] gap-5 rounded-[2rem] bg-slate-950 p-7 text-white md:grid-cols-[1fr_auto] md:items-center">
+        <div>
+          <p className="text-sm font-black uppercase text-cyan-300">Let us build something excellent</p>
+          <h2 className="mt-3 text-4xl font-black md:text-5xl">Need a fast, elegant software product?</h2>
+          <p className="mt-4 max-w-2xl text-slate-300">
+            I can help with full-stack product builds, Laravel package work, React interfaces, performance audits, and systems that need a steady engineering hand.
+          </p>
+        </div>
+        <a className="rounded-full bg-white px-6 py-3 text-center font-black text-slate-950 transition hover:-translate-y-1" href={`mailto:${engineer.email}`}>
+          Email me
+        </a>
+      </section>
+    </div>
   )
 }
 
